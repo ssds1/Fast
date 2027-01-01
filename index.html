@@ -211,3 +211,67 @@ body{
 }
 </style>
 </head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo">14.05</span>
+      <span class="divider"></span>
+      <span class="sub">WebKit exploit <span class="mid">&middot;</span> PS4</span>
+    </div>
+    <div class="status" id="ui-status" data-state="idle">
+      <span class="dot"></span>
+      <span id="hdr-st" class="state">READY</span>
+      <span class="timer" id="ui-timer">0.00s</span>
+    </div>
+  </header>
+  <div class="steps" id="ui-steps">
+    <div class="stp" data-i="0"><i></i><span>Leak</span></div>
+    <div class="stp" data-i="1"><i></i><span>R/W</span></div>
+    <div class="stp" data-i="2"><i></i><span>Syscalls</span></div>
+    <div class="stp" data-i="3"><i></i><span>Workers</span></div>
+    <div class="stp" data-i="4"><i></i><span>Prep</span></div>
+    <div class="stp" data-i="5"><i></i><span>Race</span></div>
+    <div class="stp" data-i="6"><i></i><span>Root</span></div>
+  </div>
+  <div class="stopcard" id="ui-stop" hidden>
+    <div class="stop-ico">!</div>
+    <div class="stop-body">
+      <div class="stop-title">Execution stopped</div>
+      <div class="stop-text">Clear the <b>browser cookies and data</b> (browser menu &rarr; Settings &rarr; Delete cookies and data) and <b>close the browser</b>. After a lost race, just <b>try again</b> &mdash; several attempts in the same session may be needed. Restart the PS4 only if the console freezes or crashes.</div>
+      <div class="stop-reason" id="ui-stop-reason"></div>
+    </div>
+  </div>
+  <div class="console" id="ui-console">
+    <div class="logbar">
+      <span class="lbl">CONSOLE</span>
+      <div class="seg">
+        <button type="button" data-filter="all" class="is-on">All</button>
+        <button type="button" data-filter="milestones">Milestones</button>
+        <button type="button" data-filter="problems">Problems</button>
+      </div>
+      <button type="button" class="ghost" id="log-dump-btn">Dump log</button>
+    </div>
+    <div class="logwrap">
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+  <main class="panel" id="ui-panel" data-state="idle">
+    <div class="pstate" id="ui-big">READY</div>
+    <div class="psub" id="ui-big-sub">Click START to run</div>
+  </main>
+  <footer class="dock">
+    <button id="b" type="button">START</button>
+    <div class="meta">
+      <div class="hint" id="ui-hint">Click START to run &mdash; do not reload while the chain runs.</div>
+      <div class="credit">base mansoor0x/exlpo &middot; fix by xiBryan &middot; ninja ui</div>
+    </div>
+  </footer>
+</div>
+<div id="msg" style="display:none"></div>
+<div id="log-dump">
+  <textarea id="log-text" readonly></textarea>
+  <button id="log-close" type="button">Close</button>
+</div>
+<script>
+  
